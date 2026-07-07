@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Joy-Con (R) IR camera — WebHID spike</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="ir.js" type="module"></script>
+    <style>
+      #view {
+        image-rendering: pixelated;
+        width: 320px;
+        height: 240px;
+        background: #111;
+        border: 1px solid var(--right-joy-con-color);
+      }
+      #log {
+        white-space: pre;
+        overflow: auto;
+        max-height: 12rem;
+        padding: 0.5rem;
+        background: #0002;
+        border-radius: 4px;
+        font-family: ui-monospace, monospace;
+        font-size: 0.8rem;
+      }
+      .controls {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 1rem 0;
+      }
+      .note {
+        font-size: 0.85rem;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Joy-Con (R) IR camera — WebHID spike</h1>
+
+    <p class="note">
+      Proof-of-concept: reads the infrared camera of the right Joy-Con over
+      <a href="https://web.dev/hid/">WebHID</a> and draws each frame to a canvas.
+      Port of the Rust <code>joy-infrared</code> bring-up in this repo. Chromium
+      only; the Joy-Con must already be paired over Bluetooth. See the sibling
+      <a href="index.html">Joy-Con demo</a>. <strong>Untested against
+      hardware.</strong>
+    </p>
+
+    <ol>
+      <li>Pair the Joy-Con (R) via the OS Bluetooth dialog.</li>
+      <li>Click <em>Connect</em> and pick the Joy-Con (R).</li>
+      <li>Pick a resolution and click <em>Start IR</em>.</li>
+    </ol>
+
+    <div class="controls">
+      <button id="connect" type="button">Connect Joy-Con (R)</button>
+      <label>
+        Resolution
+        <select id="resolution">
+          <option value="160x120">160 × 120</option>
+          <option value="320x240">320 × 240</option>
+          <option value="80x60">80 × 60</option>
+          <option value="40x30">40 × 30</option>
+        </select>
+      </label>
+      <button id="start" type="button" disabled>Start IR</button>
+      <button id="stop" type="button" disabled>Stop</button>
+      <span>frames: <span id="frames">0</span></span>
+    </div>
+
+    <canvas id="view" width="320" height="240"></canvas>
+
+    <h2>Log</h2>
+    <div id="log"></div>
+  </body>
+</html>
